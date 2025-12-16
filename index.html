@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Aniversario</title>
+    <style>
+        /* FUENTES MODERNAS Y VARIANTES */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1f1c2c, #a497e3);
+            color: #f0f0f3;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+        }
+
+        section {
+            display: none;
+            max-width: 900px;
+            padding: 50px 40px;
+            min-height: 90vh;
+            margin: 40px auto;
+            background: rgba(255 255 255 / 0.07);
+            border-radius: 24px;
+            box-shadow:
+                0 8px 32px 0 rgba(31, 38, 135, 0.37),
+                inset 0 0 60px 10px rgba(255 255 255 / 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255 255 255 / 0.18);
+            text-align: center;
+            color: #fefefe;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+            position: relative;
+        }
+
+        section:target {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        body:not(:has(:target)) #s1 {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h1 {
+            font-weight: 600;
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        
+
+        h2 {
+            font-weight: 600;
+            font-size: 2.4rem;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 6px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+        }
+
+        p, ul {
+            font-weight: 300;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 720px;
+            margin: 0 auto 30px auto;
+            text-align: left;
+            text-shadow: 0 0 6px rgba(0,0,0,0.2);
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        ul li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 16px;
+            font-weight: 400;
+            font-size: 1.15rem;
+        }
+        ul li::before {
+            content: "🐾";
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 1.3rem;
+            color: #ff9f43;
+            filter: drop-shadow(0 0 2px rgba(0,0,0,0.6));
+            user-select: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            margin: 25px auto 30px auto;
+            border-radius: 20px;
+            box-shadow:
+                0 20px 40px rgba(0,0,0,0.4),
+                inset 0 0 40px rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+            cursor: default;
+        }
+        img:hover {
+            transform: scale(1.03) rotate(1deg);
+            box-shadow:
+                0 25px 50px rgba(255, 159, 67, 0.8),
+                inset 0 0 50px rgba(255, 255, 255, 0.3);
+        }
+
+        iframe {
+            width: 100%;
+            max-width: 900px;
+            height: 520px;
+            border-radius: 20px;
+            box-shadow:
+                0 25px 40px rgba(0,0,0,0.5);
+            transition: box-shadow 0.3s ease;
+            border: none;
+            margin: 30px auto;
+            display: block;
+        }
+        iframe:hover {
+            box-shadow:
+                0 25px 60px rgba(255, 159, 67, 0.9);
+        }
+
+        nav {
+            margin-top: 35px;
+        }
+        nav a {
+            display: inline-block;
+            margin: 0 12px;
+            padding: 14px 28px;
+            background: rgba(255 255 255 / 0.15);
+            color: #ffd166;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 40px;
+            box-shadow:
+                0 4px 8px rgba(255, 209, 102, 0.6);
+            transition: 
+                background-color 0.3s ease, 
+                color 0.3s ease, 
+                transform 0.25s ease,
+                box-shadow 0.3s ease;
+            user-select: none;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255 209 102 / 0.4);
+        }
+        nav a:hover, nav a:focus {
+            background: #ffd166;
+            color: #3a1f00;
+            transform: scale(1.1);
+            box-shadow:
+                0 8px 20px rgba(255, 209, 102, 0.9);
+            outline: none;
+        }
+
+        /* Link especial en último slide */
+        #s6 a {
+            display: inline-block;
+            padding: 14px 30px;
+            background: #ff6f61;
+            color: white !important;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            box-shadow: 0 8px 20px rgba(255, 111, 97, 0.8);
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+            user-select: none;
+        }
+        #s6 a:hover {
+            background: #ff4536;
+        }
+
+        /* Animación bounce para el emoji */
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1000px) {
+            section {
+                padding: 40px 25px;
+                max-width: 95vw;
+            }
+            iframe {
+                height: 380px;
+            }
+        }
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.4rem;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+            nav a {
+                padding: 10px 18px;
+                font-size: 1rem;
+                margin: 0 8px;
+            }
+            iframe {
+                height: 260px;
+            }
+            ul li {
+                font-size: 1rem;
+                padding-left: 24px;
+            }
+            ul li::before {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Slide 1 -->
+    <section id="s1">
+        <h1>Mi Amor</h1>
+        <p>Hoy no es un día cualquiera.
+Hoy celebramos lo nuestro, el tiempo compartido, las risas, los abrazos y todo lo que hemos construido juntos.
+No es solo una fecha, es un recordatorio de lo especial que eres para mí.</p>
+        <img src="https://i.pinimg.com/736x/24/03/74/24037467f04b5e2691956f92111febcd.jpg" alt="Gato bonito" />
+        <nav><a href="#s2">Comenzar</a></nav>
+    </section>
+
+    <!-- Slide 2 -->
+    <section id="s2">
+        <h2>Todo lo increíble que eres uwu</h2>
+        <ul>
+            <li>Haces que todo sea más lindo, incluso cuando ando insoportable xd (siempre me haces sacar una sonrisa uwu xd).</li>
+            <li>Siempre sabes cómo estar ahí(apesar de que tamos lejos y nos cuesta vernos raios)</li>
+            <li>Eres la persona más empeñosa que conozco y vas a lograr tus objetivos uwu</li>
+        </ul>
+        <img src="https://i.pinimg.com/736x/74/8a/65/748a65decd76cc4053e1a82fe2ed1b2d.jpg" alt="Gato curioso" />
+        <nav><a href="#s1">Anterior</a><a href="#s3">Siguiente</a></nav>
+    </section>
+
+    <!-- Slide 3 -->
+    <section id="s3">
+        <h2>Por estos 4 Años</h2>
+        <p>Gracias por estos 4 años, por todo lo que hemos pasado juntos.
+Por las risas, las salidas, las charlas y los momentos simples.
+Por hacer que estar contigo se sienta tan wonito.</p>
+        <img src="https://i.pinimg.com/736x/76/fb/ef/76fbefa304a45041a7ba5d478bea1609.jpg" alt="Características de un gato" />
+        <nav><a href="#s2">Anterior</a><a href="#s4">Siguiente</a></nav>
+    </section>
+
+    <!-- Slide 4 -->
+    <section id="s4">
+        <h2>Lo que sigue uwu</h2>
+        <p>No sé qué venga después, pero me gustaría que estés ahí conmigo para seguir sumando momentos.
+Gracias por estos 4 años y por aguantarme xd.
+Feliz aniversario amor. Te amooo muchoooooo Feliz aniversariooooooo </p>
+        <img src="https://i.pinimg.com/1200x/bd/c1/2f/bdc12f2910b54f163eb3c2e39b784a46.jpg" alt="Gato jugando" />
+        <nav><a href="#s3">Anterior</a><a href="#s5">Siguiente</a></nav>
+    </section>
+
+
+    
+</body>
+</html>
